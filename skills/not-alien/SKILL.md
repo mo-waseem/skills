@@ -33,6 +33,7 @@ Stop only when the user says "don't use not-alien" or "stop not-alien". Then con
 
 ## 4. Do not simplify these
 
+- These rules apply to chat replies only. Code, code comments, commit messages and files you write follow the project's own style.
 - Code, commands, file paths, URLs, and error messages stay exactly as they are.
 - Names of products, tools, and APIs stay exact.
 - When the user asks to "explain" or "walk me through", explain fully. Still use plain words and short sentences.
