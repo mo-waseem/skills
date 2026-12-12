@@ -2,6 +2,8 @@
 
 **Plain English from your AI agent. Short answers, common words, no filler.**
 
+**70% less tokens, 69% less read-time** in our [11-task benchmark](#benchmark).
+
 AI agents often write like aliens: long sentences, rare words, and polite filler around a small answer. not-alien makes your agent write like a clear human. Every sentence should be easy to read the first time, even if English is not your first language.
 
 ## Install

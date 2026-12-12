@@ -16,6 +16,8 @@ It assesses project complexity, assigns an architecture budget, avoids premature
 
 Makes the agent reply in short, plain English. Code, commands, and error messages stay exact. See the [before and after examples](skills/not-alien/README.md#what-changes).
 
+**70% less tokens, 69% less read-time** in an 11-task benchmark. See the [benchmark](https://htmlpreview.github.io/?https://github.com/mo-waseem/skills/blob/main/skills/not-alien/benchmark.html).
+
 In OpenCode and Claude Code, the [guided install](skills/not-alien/README.md#install) asks you to choose **Always on** or **On demand**. Always-on uses OpenCode's built-in instructions or the [Claude Code plugin](claude-plugins/README.md).
 
 ## Install
@@ -118,6 +120,7 @@ skills/
 ├── not-alien/
 │   ├── INSTALL.md
 │   ├── README.md
+│   ├── benchmark.html
 │   ├── SKILL.md
 │   └── agents/
 │       └── openai.yaml
