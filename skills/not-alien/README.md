@@ -98,6 +98,17 @@ rm -rf ~/.claude/skills/not-alien
 - **Less noise.** No "Great question!", no "Hope this helps!", no recap of what was just said.
 - **Nothing important lost.** Code, commands, file paths, and error messages stay exact. Safety warnings stay.
 
+## Benchmark
+
+We answered 11 tasks twice, once with not-alien and once without it.
+
+- **70% fewer output tokens.** The median saving per task was 47%.
+- **69% less reading time.**
+- **Simpler English in all 11 tasks.** School grade level 7 vs 10.8 (estimate).
+- **Trade-off:** it kept about 71% of the key points. Design questions lost the most depth.
+
+[View the benchmark](https://htmlpreview.github.io/?https://github.com/mo-waseem/skills/blob/main/skills/not-alien/benchmark.html) · [Source file](./benchmark.html)
+
 ## The rules
 
 Full text in [SKILL.md](./SKILL.md).
