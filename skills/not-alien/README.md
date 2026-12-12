@@ -12,9 +12,14 @@ Copy and paste this prompt into your AI agent:
 Install not-alien by following https://github.com/mo-waseem/skills/blob/main/skills/not-alien/INSTALL.md
 ```
 
-The agent asks whether you want it always-on or on demand. See [INSTALL.md](INSTALL.md) for every step.
+In OpenCode and Claude Code, the agent asks **“Always on or on demand?”** unless you already chose a mode.
 
-Or run the command yourself:
+- **Always on:** Load the rules in every new session across all projects.
+- **On demand:** Install the skill without loading the rules at startup.
+
+See [INSTALL.md](INSTALL.md) for every step.
+
+For a manual install, run:
 
 ```bash
 npx skills add mo-waseem/skills --skill not-alien
@@ -26,10 +31,16 @@ Then turn it on in your agent:
 Claude Code: /not-alien
 Codex:       $not-alien
 Hermes:      /not-alien
-OpenCode:    Use the not-alien skill.
+OpenCode:    @not-alien
 ```
 
 Once on, it shapes every reply, even when you don't ask for short answers. Say "don't use not-alien" to turn it off.
+
+## Always-on (OpenCode)
+
+Follow [OpenCode setup](INSTALL.md#2c-opencode-either-mode) to install globally and add the installed `SKILL.md` path to OpenCode's [`instructions`](https://opencode.ai/docs/instructions/). OpenCode loads the rules automatically. No plugin or restart needed.
+
+Say "don't use not-alien" to stop for this session. To switch to on demand, remove only the not-alien path from `instructions`.
 
 ## Always-on (Claude Code)
 

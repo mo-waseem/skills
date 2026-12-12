@@ -4,10 +4,14 @@ Steps for an AI agent (or a person) installing not-alien from https://github.com
 
 ## 1. Pick the mode
 
-If the user did not say, ask once:
+For OpenCode and Claude Code, ask before installing or changing settings unless the user already chose a mode:
 
-- **Always-on:** not-alien is on in every new session. Claude Code only.
-- **On demand:** the user turns it on with `/not-alien` when they want it. Works in any agent.
+> How do you want to use not-alien?
+>
+> - **Always on:** Load the rules in every new session across all projects.
+> - **On demand:** Install the skill without loading the rules at startup. Use `@not-alien` in OpenCode or `/not-alien` in Claude Code.
+
+Wait for the answer. Do not pick a default. For other agents, this guide covers on demand only (2d).
 
 ## 2a. Claude Code, always-on
 
@@ -30,9 +34,31 @@ claude plugin marketplace add mo-waseem/skills
 claude plugin install not-alien@mo-waseem-skills
 ```
 
-The user can switch to always-on later with the `touch` command in 2a.
+If switching from always on, remove the flag with `rm -f "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.not-alien-always"`.
 
-## 2c. Any other agent, on demand
+## 2c. OpenCode, either mode
+
+Install the skill globally:
+
+```bash
+npx skills add mo-waseem/skills --skill not-alien --agent opencode --global --yes
+```
+
+Find the installed `SKILL.md`. Check `~/.config/opencode/skills/not-alien/SKILL.md` and `~/.agents/skills/not-alien/SKILL.md`. Use one verified path. If neither exists, check the install output before continuing.
+
+- **On demand:** Stop setup here. If switching from always on, remove only the not-alien path from `instructions`.
+- **Always on:** Append the verified path once to `instructions` in the existing global `~/.config/opencode/opencode.json` or `opencode.jsonc`. Keep other entries, settings, and comments. If neither file exists, create `opencode.json`. Example for a new file:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["~/.config/opencode/skills/not-alien/SKILL.md"]
+}
+```
+
+OpenCode skips missing files. Check that the configured path matches the installed file.
+
+## 2d. Other agents, on demand
 
 ```bash
 npx skills add mo-waseem/skills --skill not-alien --global --yes
@@ -51,16 +77,26 @@ No `npx`? Clone the repo and copy the `skills/not-alien` folder into the agent's
 
 ## 3. Check
 
+- OpenCode: verify the skill file exists and the global `instructions` list includes it once for always on or zero times for on demand.
 - Plugin: `claude plugin list` shows `not-alien@mo-waseem-skills` as enabled.
 - `npx` or copy: `skills/not-alien/SKILL.md` exists in the agent's skills folder.
 
 ## 4. Tell the user
 
-- Restart the agent to load the skill.
-- On demand: turn it on with `/not-alien` (Codex: `$not-alien`). Say "don't use not-alien" to turn it off.
-- Always-on: turn it off with `rm ~/.claude/.not-alien-always`.
+- Confirm the selected mode. OpenCode reloads settings automatically. Restart Claude Code after plugin changes.
+- On demand: use `@not-alien` in OpenCode, `$not-alien` in Codex, or `/not-alien` in Claude Code and Hermes.
+- Say "don't use not-alien" to stop for the current session.
+- To disable always-on for future sessions, remove the not-alien entry from OpenCode's `instructions` or remove the Claude Code flag as shown in 2b.
 
 ## Remove
+
+For OpenCode, remove only the not-alien path from `instructions` if present, then run:
+
+```bash
+npx skills remove not-alien --agent opencode --global --yes
+```
+
+For Claude Code:
 
 ```bash
 claude plugin uninstall not-alien@mo-waseem-skills

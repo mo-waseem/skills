@@ -14,7 +14,9 @@ It assesses project complexity, assigns an architecture budget, avoids premature
 
 ### not-alien
 
-Makes the agent reply in plain, simple English and keep replies short. It uses common words and short sentences, and drops preamble and closing filler. Code, commands, and error messages stay exact. It shapes every reply, even when you don't ask for short answers, until you say "don't use not-alien". See the [not-alien README](skills/not-alien/README.md) for before/after examples. It can also run always-on in Claude Code as a [plugin](claude-plugins/README.md).
+Makes the agent reply in short, plain English. Code, commands, and error messages stay exact. See the [before and after examples](skills/not-alien/README.md#what-changes).
+
+In OpenCode and Claude Code, the [guided install](skills/not-alien/README.md#install) asks you to choose **Always on** or **On demand**. Always-on uses OpenCode's built-in instructions or the [Claude Code plugin](claude-plugins/README.md).
 
 ## Install
 
@@ -84,7 +86,7 @@ Explicit invocation varies by agent:
 Claude Code: /right-arch      /not-alien
 Codex:       $right-arch      $not-alien
 Hermes:      /right-arch      /not-alien
-OpenCode:    Use the right-arch skill.
+OpenCode:    @right-arch      @not-alien
 ```
 
 Example request:
