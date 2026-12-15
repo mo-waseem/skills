@@ -12,6 +12,12 @@ Helps an agent answer:
 
 It assesses project complexity, assigns an architecture budget, avoids premature abstractions, and preserves necessary engineering quality such as testing, security, validation, transactions, and reliability.
 
+Paste this prompt into your agent to install [RightArch](skills/right-arch/README.md) across all projects:
+
+```text
+Install RightArch by following https://github.com/mo-waseem/skills/blob/main/skills/right-arch/INSTALL.md
+```
+
 ### not-alien
 
 Makes the agent reply in short, plain English. Code, commands, and error messages stay exact. See the [before and after examples](skills/not-alien/README.md#what-changes).
@@ -125,6 +131,8 @@ skills/
 │   └── agents/
 │       └── openai.yaml
 └── right-arch/
+    ├── INSTALL.md
+    ├── README.md
     ├── SKILL.md
     └── agents/
         └── openai.yaml
